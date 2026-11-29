@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import { linkColor } from "./format";
 import { ScheduleEditor } from "./ScheduleEditor";
+import { ExtensionInstall } from "./ExtensionInstall";
 import type { LinkRule, LinksResponse, Settings as S, SpikeReport } from "./types";
 import { isMac, TRAY } from "./platform";
 import { chooseLanguage, LANGUAGES, msg, savedChoice, t, type Choice } from "./i18n";
@@ -304,6 +305,8 @@ export function SettingsPanel({ settings, apiPort, apiOk, keychainAvailable, onC
             )}
 
             {pane === "browser" && (
+              <>
+              <ExtensionInstall />
               <section className="card">
                 <h3>{t("Browser extension")}</h3>
                 <p className={apiOk ? "hint" : "err"}>
@@ -319,6 +322,7 @@ export function SettingsPanel({ settings, apiPort, apiOk, keychainAvailable, onC
                   </div>
                 </Row>
               </section>
+              </>
             )}
           </div>
         </div>

@@ -15,6 +15,27 @@
     "dialog:allow-open",
     "dialog:allow-save",
     "notification:default",
-    "opener:default"
+    "opener:default",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "chrome://extensions",
+          "app": "Google Chrome"
+        },
+        {
+          "url": "brave://extensions",
+          "app": "Brave Browser"
+        },
+        {
+          "url": "edge://extensions",
+          "app": "Microsoft Edge"
+        },
+        {
+          "url": "about:debugging#/runtime/this-firefox",
+          "app": "Firefox"
+        }
+      ]
+    }
   ]
 }

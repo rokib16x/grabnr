@@ -297,6 +297,14 @@ const dict: Record<string, string> = {
   "Clear selection": "নির্বাচন মুছুন",
   "Collapse sidebar": "সাইডবার ছোট করুন",
   "Expand sidebar": "সাইডবার বড় করুন",
+  "Install the extension": "এক্সটেনশন ইনস্টল করুন",
+  "Download the extension, unzip it, then open your browser's extensions page, turn on Developer mode, choose Load unpacked and pick the unzipped folder. In Firefox, choose Load Temporary Add-on and pick manifest.json.": "এক্সটেনশনটি ডাউনলোড করে আনজিপ করুন, তারপর ব্রাউজারের এক্সটেনশন পেজ খুলুন, ডেভেলপার মোড চালু করুন, Load unpacked বেছে নিয়ে আনজিপ করা ফোল্ডারটি দিন। Firefox-এ Load Temporary Add-on বেছে নিয়ে manifest.json দিন।",
+  "Download": "ডাউনলোড",
+  "Open extensions page": "এক্সটেনশন পেজ খুলুন",
+  "Copy page address": "পেজের ঠিকানা কপি করুন",
+  "Read the install guide": "ইনস্টল গাইড পড়ুন",
+  "Could not open the link.": "লিংকটি খোলা গেল না।",
+  "Could not open {browser}. The address {url} is copied; paste it into the browser's address bar.": "{browser} খোলা গেল না। {url} ঠিকানাটি কপি করা হয়েছে; ব্রাউজারের ঠিকানা বারে পেস্ট করুন।",
 };
 
 export default dict;

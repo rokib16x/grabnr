@@ -297,6 +297,14 @@ const dict: Record<string, string> = {
   "Clear selection": "Borrar selección",
   "Collapse sidebar": "Contraer la barra lateral",
   "Expand sidebar": "Expandir la barra lateral",
+  "Install the extension": "Instalar la extensión",
+  "Download the extension, unzip it, then open your browser's extensions page, turn on Developer mode, choose Load unpacked and pick the unzipped folder. In Firefox, choose Load Temporary Add-on and pick manifest.json.": "Descarga la extensión, descomprímela, abre la página de extensiones del navegador, activa el modo de desarrollador, elige Cargar descomprimida y selecciona la carpeta descomprimida. En Firefox, elige Cargar complemento temporal y selecciona manifest.json.",
+  "Download": "Descargar",
+  "Open extensions page": "Abrir página de extensiones",
+  "Copy page address": "Copiar dirección de la página",
+  "Read the install guide": "Leer la guía de instalación",
+  "Could not open the link.": "No se pudo abrir el enlace.",
+  "Could not open {browser}. The address {url} is copied; paste it into the browser's address bar.": "No se pudo abrir {browser}. Se copió la dirección {url}; pégala en la barra de direcciones del navegador.",
 };
 
 export default dict;

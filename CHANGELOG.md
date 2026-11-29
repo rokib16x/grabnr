@@ -4,6 +4,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- **Browser extension:** Preferences → Browser extension has an install section: download the extension for Chrome, Brave, Edge or Firefox, open that browser's extensions page in one click (macOS; elsewhere the address is copied), and read the install guide.
+
 ## [0.1.4] - 2026-11-26
 
 ### Added

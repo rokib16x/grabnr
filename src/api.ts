@@ -1,6 +1,7 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import { open, save } from "@tauri-apps/plugin-dialog";
+import { openUrl as openWithSystem } from "@tauri-apps/plugin-opener";
 import { mock } from "./mock";
 import type { PendingAdd, AddOptions, AddResult, AfterAll, HlsVariant, ScheduleEffect, BatchResult, HistoryRec, PageLink, AppState, EngineEvent, Item, LinksResponse, Settings, SpikeReport } from "./types";
 
@@ -60,6 +61,11 @@ export const api = {
   },
   diagnostics: () => call<string>("get_diagnostics"),
   thumbnail: (id: string) => call<string | null>("thumbnail", { id }),
+  /** Opens a link in the default browser, or in `app` (needed for a browser's own pages such as chrome://extensions). */
+  openUrl: async (url: string, app?: string) => {
+    if (native) await openWithSystem(url, app);
+    else window.open(url, "_blank", "noopener");
+  },
   pickFolder: async () => (native ? ((await open({ directory: true })) as string | null) : "/Users/you/Documents"),
 };
 
