@@ -4,6 +4,13 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-12-04
+
+### Fixed
+- **Save folder:** the Add Download sheet now shows the folder set in Preferences even when it was changed while the sheet was open (a download handed over from the browser waits there), or when the sheet opened before settings had loaded.
+- **Save folder:** a folder on an external drive that is not connected is flagged in the Add Download sheet and in Preferences → Downloads, and Add Download stays off until the drive is back or another folder is chosen. Downloads that start without the sheet stop with a plain "connect the drive" message instead of a permission error.
+- **Save folder:** the folder button shows where the folder is (for example "Downloads · /Volumes/Backup"), so two folders with the same name can be told apart, and the folder picker opens in the current folder.
+
 ## [0.1.5] - 2026-11-29
 
 ### Added
