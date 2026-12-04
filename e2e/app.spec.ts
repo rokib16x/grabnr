@@ -38,7 +38,7 @@ test("adding a download from the dialog puts it in the list", async ({ page }) =
 test("the add dialog shows the save folder just changed in Settings", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: "Manage Connections" }).click();
-  await page.locator(".nav-item", { hasText: "Downloads" }).click();
+  await page.locator(".nav-item").filter({ hasText: /^Downloads$/ }).click();
   await page.getByRole("button", { name: "Change…" }).click();
   await expect(page.locator("code", { hasText: "/Users/you/Documents" })).toBeVisible();
   await page.getByRole("button", { name: "Done" }).click();
