@@ -326,6 +326,12 @@ fn open_download(app: tauri::AppHandle, m: Mgr, id: String) -> Result<(), String
     app.opener().open_path(p.display().to_string(), None::<&str>).map_err(|e| e.to_string())
 }
 
+/// Whether downloads can be saved in this folder right now (false for a drive that is not connected).
+#[tauri::command]
+fn folder_available(path: String) -> bool {
+    !path.trim().is_empty() && grabnr_core::disk::folder_available(std::path::Path::new(&path))
+}
+
 #[tauri::command]
 fn set_settings(m: Mgr, patch: SettingsPatch) -> Result<Settings, String> {
     if patch.keychain == Some(true) {
@@ -683,6 +689,7 @@ pub fn run() {
             reveal_download,
             open_download,
             set_settings,
+            folder_available,
             allow_pairing,
             pause_all,
             resume_all,

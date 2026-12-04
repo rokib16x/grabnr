@@ -46,6 +46,14 @@ export function SettingsPanel({ settings, apiPort, apiOk, keychainAvailable, onC
   const [pairLeft, setPairLeft] = useState(0);
   const [showToken, setShowToken] = useState(false);
   const [pane, setPane] = useState<Pane>("system");
+  const [destOk, setDestOk] = useState(true);
+  useEffect(() => {
+    let live = true;
+    const check = () => void api.folderAvailable(settings.dest_dir).then((ok) => live && setDestOk(ok), () => {});
+    check();
+    window.addEventListener("focus", check);
+    return () => { live = false; window.removeEventListener("focus", check); };
+  }, [settings.dest_dir]);
   const [theme, setTheme] = useState<Theme>(savedTheme);
   const [report, setReport] = useState<SpikeReport | null>(null);
   const [testing, setTesting] = useState(false);
@@ -168,8 +176,8 @@ export function SettingsPanel({ settings, apiPort, apiOk, keychainAvailable, onC
               <>
                 <section className="card">
                   <h3>{t("Downloads")}</h3>
-                  <Row label={t("Save to")} hint={<code>{settings.dest_dir}</code>}>
-                    <button onClick={async () => { const d = await api.pickFolder(); if (d) patch({ dest_dir: d }); }}>{t("Change…")}</button>
+                  <Row label={t("Save to")} hint={<><code>{settings.dest_dir}</code>{!destOk && <span className="notice err"> {t("Not available right now. Is the drive connected?")}</span>}</>}>
+                    <button onClick={async () => { const d = await api.pickFolder(destOk ? settings.dest_dir : undefined); if (d) patch({ dest_dir: d }); }}>{t("Change…")}</button>
                   </Row>
                   <Row label={t("Max connections per link")}>
                     <input type="number" min={1} max={32} value={settings.conns_per_route} onChange={(e) => patch({ conns_per_route: +e.target.value })} />

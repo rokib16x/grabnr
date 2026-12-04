@@ -116,6 +116,9 @@ export const mock = {
           { id: "h3", name: "UI Inspiration Pack.zip", url: "https://example.com/u.zip", bytes: 8.5e8, finished: now - 3 * day, active_secs: 41, link_bytes: { en5: 9e8 }, saved_secs: 0 },
         ];
       }
+      case "folder_available":
+        // Browser preview: treat other drives as unplugged, so the warning can be seen and tested.
+        return !String(args.path).startsWith("/Volumes/");
       case "clear_history": return;
       case "export_history": return;
       case "reorder_download": {

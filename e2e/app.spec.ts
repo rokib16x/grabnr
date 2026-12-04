@@ -35,6 +35,28 @@ test("adding a download from the dialog puts it in the list", async ({ page }) =
   await expect(row(page, "new-release.zip")).toBeVisible();
 });
 
+test("the add dialog shows the save folder just changed in Settings", async ({ page }) => {
+  await open(page);
+  await page.getByRole("button", { name: "Manage Connections" }).click();
+  await page.locator(".nav-item", { hasText: "Downloads" }).click();
+  await page.getByRole("button", { name: "Change…" }).click();
+  await expect(page.locator("code", { hasText: "/Users/you/Documents" })).toBeVisible();
+  await page.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Add download" }).click();
+  await expect(page.getByRole("dialog", { name: "Add Download" }).locator("button.select")).toContainText("Documents");
+});
+
+test("a folder on a drive that is not connected is flagged and cannot be used", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => ((window as { __mockPickFolder?: string }).__mockPickFolder = "/Volumes/Backup/Downloads"));
+  await page.getByRole("button", { name: "Add download" }).click();
+  await page.getByLabel("Links").fill("https://files.example.com/big.iso");
+  const dialog = page.getByRole("dialog", { name: "Add Download" });
+  await dialog.locator("button.select").click();
+  await expect(dialog.getByRole("alert")).toContainText("This folder is not available");
+  await expect(dialog.getByRole("button", { name: "Add Download", exact: true })).toBeDisabled();
+});
+
 test("pasting several links adds them all", async ({ page }) => {
   await open(page);
   await page.getByRole("button", { name: "Add download" }).click();

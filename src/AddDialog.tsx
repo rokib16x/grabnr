@@ -5,6 +5,8 @@ import type { AddOptions, HlsVariant, PageLink } from "./types";
 import { t } from "./i18n";
 
 const folderName = (p: string) => p.split(/[\\/]/).filter(Boolean).pop() ?? p;
+/** The folder holding `p`, so two folders with the same name (a "Downloads" on each drive) can be told apart. */
+const parentOf = (p: string) => p.replace(/[\\/]+$/, "").replace(/[\\/][^\\/]*$/, "");
 const isUrl = (s: string) => /^((https?|s?ftp):\/\/|magnet:\?)\S+$/i.test(s);
 
 /** `pending` is a download the browser extension handed over for confirmation. */
@@ -22,6 +24,21 @@ export function AddDialog({ defaultDir, pending, onClose }: { defaultDir?: strin
   const [variants, setVariants] = useState<HlsVariant[] | null>(null);
   const [quality, setQuality] = useState("best");
   const [dir, setDir] = useState(defaultDir ?? "");
+  // Until a folder is picked here, follow the default: it may arrive after the dialog opens (a browser hand-off at
+  // launch) or change while it is open (Settings changed with a hand-off waiting).
+  const [chosen, setChosen] = useState(false);
+  useEffect(() => { if (!chosen) setDir(defaultDir ?? ""); }, [defaultDir, chosen]);
+  const [available, setAvailable] = useState(true);
+  useEffect(() => {
+    if (!dir) return setAvailable(true);
+    let live = true;
+    // Look again when the window comes back to the front: the drive may have been plugged in meanwhile.
+    const check = () => void api.folderAvailable(dir).then((ok) => live && setAvailable(ok), () => {});
+    check();
+    window.addEventListener("focus", check);
+    return () => { live = false; window.removeEventListener("focus", check); };
+  }, [dir]);
+  const pick = async () => { const d = await api.pickFolder(available ? dir : undefined); if (d) { setDir(d); setChosen(true); } };
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [page, setPage] = useState<{ links: PageLink[]; picked: Set<string>; filter: string } | null>(null);
@@ -66,6 +83,10 @@ export function AddDialog({ defaultDir, pending, onClose }: { defaultDir?: strin
     if (busy) return;
     setBusy(true);
     try {
+      if (dir && !(await api.folderAvailable(dir))) {
+        setAvailable(false);
+        return;
+      }
       if (many) {
         await report(await api.addBatch(urls.join("\n"), options()));
       } else {
@@ -155,7 +176,7 @@ export function AddDialog({ defaultDir, pending, onClose }: { defaultDir?: strin
             <button type="button" className="ghost" onClick={() => setPage({ ...page, picked: new Set() })}>{t("Clear")}</button>
             <span className="spacer" />
             <button type="button" onClick={() => setPage(null)}>{t("Back")}</button>
-            <button type="button" className="primary" disabled={page.picked.size === 0 || busy} onClick={addPicked}>
+            <button type="button" className="primary" disabled={page.picked.size === 0 || busy || !available} onClick={addPicked}>
               {page.picked.size === 1 ? t("Add 1 Download") : t("Add {n} Downloads", { n: page.picked.size })}
             </button>
           </div>
@@ -202,12 +223,13 @@ export function AddDialog({ defaultDir, pending, onClose }: { defaultDir?: strin
 
         <div className="form-row">
           <span>{t("Save to")}</span>
-          <button type="button" className="select" onClick={async () => { const d = await api.pickFolder(); if (d) setDir(d); }} title={dir}>
+          <button type="button" className="select" onClick={pick} title={dir}>
             <Icon name="folder" size={15} />
-            <span>{dir ? folderName(dir) : t("Choose…")}</span>
+            <span>{dir ? <>{folderName(dir)}{parentOf(dir) && <small className="muted"> · {parentOf(dir)}</small>}</> : t("Choose…")}</span>
             <Icon name="chevron" size={13} />
           </button>
         </div>
+        {!available && <p className="notice err" role="alert">{t("This folder is not available. If it is on an external drive, connect the drive, or choose another folder.")}</p>}
         {!many && (
           <>
             <div className="form-row">
@@ -255,7 +277,7 @@ export function AddDialog({ defaultDir, pending, onClose }: { defaultDir?: strin
         {err && <p className="err" role="alert">{err}</p>}
         <div className="sheet-actions">
           <button type="button" onClick={onClose}>{t("Cancel")}</button>
-          <button type="submit" className="primary" disabled={urls.length === 0 || busy}>{many ? t("Add {n} Downloads", { n: urls.length }) : t("Add Download")}</button>
+          <button type="submit" className="primary" disabled={urls.length === 0 || busy || !available}>{many ? t("Add {n} Downloads", { n: urls.length }) : t("Add Download")}</button>
         </div>
       </form>
     </div>

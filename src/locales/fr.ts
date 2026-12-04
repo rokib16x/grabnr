@@ -42,6 +42,8 @@ const dict: Record<string, string> = {
   "Change…": "Modifier…",
   "Checked {checked} finished pieces from the last run; {redo} were damaged or unverifiable and will be downloaded again.": "{checked} morceaux terminés de la dernière exécution ont été vérifiés ; {redo} étaient endommagés ou invérifiables et seront retéléchargés.",
   "Checksum": "Somme de contrôle",
+  "This folder is not available. If it is on an external drive, connect the drive, or choose another folder.": "Ce dossier n’est pas disponible. S’il se trouve sur un disque externe, branchez le disque ou choisissez un autre dossier.",
+  "Not available right now. Is the drive connected?": "Indisponible pour le moment. Le disque est-il branché ?",
   "Choose…": "Choisir…",
   "Chunks": "Morceaux",
   "Clear": "Effacer",

@@ -42,6 +42,8 @@ const dict: Record<string, string> = {
   "Change…": "বদলান…",
   "Checked {checked} finished pieces from the last run; {redo} were damaged or unverifiable and will be downloaded again.": "আগের বারের {checked}টি সম্পূর্ণ অংশ যাচাই করা হয়েছে; {redo}টি নষ্ট বা যাচাই-অযোগ্য ছিল, সেগুলো আবার ডাউনলোড হবে।",
   "Checksum": "চেকসাম",
+  "This folder is not available. If it is on an external drive, connect the drive, or choose another folder.": "এই ফোল্ডারটি এখন পাওয়া যাচ্ছে না। এটি বাইরের ড্রাইভে থাকলে ড্রাইভটি যুক্ত করুন, অথবা অন্য ফোল্ডার বেছে নিন।",
+  "Not available right now. Is the drive connected?": "এখন পাওয়া যাচ্ছে না। ড্রাইভটি কি যুক্ত আছে?",
   "Choose…": "বেছে নিন…",
   "Chunks": "অংশ",
   "Clear": "মুছুন",

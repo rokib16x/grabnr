@@ -66,7 +66,10 @@ export const api = {
     if (native) await openWithSystem(url, app);
     else window.open(url, "_blank", "noopener");
   },
-  pickFolder: async () => (native ? ((await open({ directory: true })) as string | null) : "/Users/you/Documents"),
+  /** Starts in `from` when given, so the picker opens where the current folder is rather than wherever it was last. */
+  pickFolder: async (from?: string) => (native ? ((await open({ directory: true, defaultPath: from || undefined })) as string | null) : ((window as { __mockPickFolder?: string }).__mockPickFolder ?? "/Users/you/Documents")),
+  /** False for a folder downloads cannot go to right now, such as one on an external drive that is not connected. */
+  folderAvailable: (path: string) => call<boolean>("folder_available", { path }),
 };
 
 type Handlers = {

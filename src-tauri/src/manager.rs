@@ -828,6 +828,11 @@ impl Manager {
             let g = self.inner.lock().unwrap();
             (Some(PathBuf::from(&g.settings.ssh_key)).filter(|p| !p.as_os_str().is_empty()), self.data_dir.join("known_hosts"))
         };
+        // An external drive that is not plugged in: say so, rather than failing deep in the engine.
+        if let Err(e) = grabnr_core::disk::ensure_folder(std::path::Path::new(&item.dir)) {
+            self.finish(&item.id, Err(e));
+            return;
+        }
         let mut opts = Options::new(url, &item.dir, self.routes());
         opts.ssh = grabnr_core::sftp::SshOptions { known_hosts: Some(known_hosts), key: ssh_key };
         opts.filename = item.filename.clone();
